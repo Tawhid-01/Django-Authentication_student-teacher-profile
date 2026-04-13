@@ -1,0 +1,56 @@
+{% extends "page/home.html" %}
+{% block content %}
+
+<style>
+    .form-container { background: #eef2f7; padding: 20px; border-radius: 8px; margin-bottom: 30px; max-width: 400px; }
+    input, textarea, button { display: block; margin-bottom: 10px; padding: 8px; width: 100%; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #2196F3; color: white; }
+    .nav-link { margin-bottom: 20px; display: inline-block; color: #2196F3; text-decoration: none; font-weight: bold; }
+</style>
+
+<h2>Teacher Management</h2>
+<a href="{% url 'student' %}" class="nav-link">Switch to Student Profiles →</a>
+
+<div class="form-container">
+    <h3>Add New Teacher</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Teacher Name" required>
+        <input type="text" name="dept" placeholder="Department (e.g. Physics)" required>
+        <input type="text" name="mobile" placeholder="Mobile Number" required>
+        <textarea name="bio" placeholder="Short Bio/Description" rows="3"></textarea>
+        <button type="submit" style="background: #2196F3; color: white; border: none; cursor: pointer;">Save Teacher Profile</button>
+    </form>
+</div>
+
+<h3>Faculty List</h3>
+<table>
+    <thead>
+        <tr>
+            <th>No.</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Mobile</th>
+            <th>Bio</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for teacher in teacherProfile %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{ teacher.name }}</td>
+            <td>{{ teacher.dept }}</td>
+            <td>{{ teacher.mobile }}</td>
+            <td>{{ teacher.bio }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No teacher records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

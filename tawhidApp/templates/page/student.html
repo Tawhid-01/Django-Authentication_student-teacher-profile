@@ -1,0 +1,58 @@
+{% extends "page/home.html" %}
+{% block content %}
+
+<style>
+    .form-container { background: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 30px; max-width: 400px; }
+    input, button { display: block; margin-bottom: 10px; padding: 8px; width: 100%; box-sizing: border-box; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #4CAF50; color: white; }
+    .nav-link { margin-bottom: 20px; display: inline-block; color: #4CAF50; text-decoration: none; font-weight: bold; }
+</style>
+
+<h2>Student Management</h2>
+<a href="{% url 'teacher' %}" class="nav-link">Switch to Teacher Profiles →</a>
+
+<div class="form-container">
+    <h3>Add New Student</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="class_no" placeholder="Class Number" required>
+        <input type="text" name="batch" placeholder="Batch" required>
+        <input type="number" name="roll" placeholder="Roll Number" required>
+        <button type="submit" style="background: #4CAF50; color: white; border: none; cursor: pointer;">Save Student Profile</button>
+    </form>
+</div>
+
+<h3>Registered Students</h3>
+<table>
+    <thead>
+        <tr>
+            <th>No.</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Batch</th>
+            <th>Roll</th>
+            <th>ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in studentProfile %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.class_no }}</td>
+            <td>{{ student.batch }}</td>
+            <td>{{ student.roll }}</td>
+            <td>{{ student.id }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No student records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
